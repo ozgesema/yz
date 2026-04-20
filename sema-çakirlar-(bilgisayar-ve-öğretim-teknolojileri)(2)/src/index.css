@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0284c7;
+  --color-secondary: #0ea5e9;
+  --color-accent: #bae6fd;
+  --color-nature: #94a3b8;
+  
+  --color-bg-natural: #FFCAB5;
+  --color-sidebar-natural: #f0f9ff;
+  --color-text-natural: #0f172a;
+  --color-text-muted: #64748b;
+  
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Georgia", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[--color-bg-natural] text-[--color-text-natural] font-sans;
+  }
+  
+  h1, h2, h3 {
+    @apply font-serif;
+  }
+}
+
+.natural-card {
+  @apply bg-white border border-[rgba(107,112,92,0.2)] shadow-sm rounded-3xl overflow-hidden;
+}
+
+.sidebar-natural {
+  @apply bg-[--color-sidebar-natural] border-r border-[rgba(107,112,92,0.2)];
+}
+
+.btn-natural {
+  @apply bg-[--color-primary] text-white hover:bg-[--color-text-muted] transition-colors;
+}
+
+.badge-natural {
+  @apply bg-[#DDE5B6] text-[#6B705C] px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider;
+}

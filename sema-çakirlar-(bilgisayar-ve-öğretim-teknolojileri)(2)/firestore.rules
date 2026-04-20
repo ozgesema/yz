@@ -1,0 +1,47 @@
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: /users/{userId}/students
+// Description: Teacher's students
+// Fields:
+//   - name: string (required) - Full name
+//   - email: string (optional) - Email
+//   - addedAt: timestamp string (required)
+//
+// Collection: /users/{userId}/resources
+// Description: Teacher's saved links
+// Fields:
+//   - title: string (required)
+//   - description: string (optional)
+//   - url: string (required)
+//   - category: enum ['web', 'app', 'source', 'document'] (required)
+//   - addedAt: timestamp string (required)
+//
+// Collection: /users/{userId}/notes
+// Description: Teacher's daily notes
+// Fields:
+//   - content: string (required)
+//   - date: string YYYY-MM-DD (required)
+//   - type: enum ['plan', 'note', 'reminder'] (required)
+//
+// ===============================================================
+
+rules_version = '2';
+service cloud_firestore {
+  match /databases/{database}/documents {
+    
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    match /users/{userId}/{allPaths=**} {
+      allow read, write: if isOwner(userId);
+    }
+  }
+}
